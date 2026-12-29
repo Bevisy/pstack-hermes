@@ -6,13 +6,15 @@ disable-model-invocation: true
 
 # How
 
+Before running this workflow, load `skill_view(name="pstack:poteto-mode", file_path="references/hermes.md")` once for Hermes tool names, limits and permissions.
+
 Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
 ## 1. Explain
 
-Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
+Use `delegate_task` with a read-only brief when available, or perform the same investigation locally. Give it the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 
