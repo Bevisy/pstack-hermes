@@ -1,18 +1,18 @@
-# hermes-pstack
+# pstack-hermes
 
 Run [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack) in [Hermes Agent](https://github.com/NousResearch/hermes-agent). Choose a workflow for a task, or call a focused skill directly. The package exposes 60 skills and 22 playbooks through the `pstack` namespace. It adds no startup hooks or model configuration.
 
 ## Install
 
-Use Git and a Hermes build with Agent Plugins v1 support. Tested with Hermes Agent 1.1.2. The repository is `Bevisy/hermes-pstack`. Hermes registers the plugin as `pstack`.
+Use Git and a Hermes build with Agent Plugins v1 support. Tested with Hermes Agent 1.1.2. The repository is `Bevisy/pstack-hermes`. Hermes registers the plugin as `pstack`.
 
 ### Install v0.1.0
 
-Copy the pinned command from the [v0.1.0 release](https://github.com/Bevisy/hermes-pstack/releases/tag/v0.1.0), or resolve the release tag with Git in a POSIX shell. Hermes 1.1.2 requires a full commit SHA for `--ref`.
+Copy the pinned command from the [v0.1.0 release](https://github.com/Bevisy/pstack-hermes/releases/tag/v0.1.0), or resolve the release tag with Git in a POSIX shell. Hermes 1.1.2 requires a full commit SHA for `--ref`.
 
 ```sh
-sha=$(git ls-remote --exit-code https://github.com/Bevisy/hermes-pstack.git refs/tags/v0.1.0 | cut -f1)
-[ "${#sha}" -eq 40 ] && hermes plugins install Bevisy/hermes-pstack --ref "$sha" --enable
+sha=$(git ls-remote --exit-code https://github.com/Bevisy/pstack-hermes.git refs/tags/v0.1.0 | cut -f1)
+[ "${#sha}" -eq 40 ] && hermes plugins install Bevisy/pstack-hermes --ref "$sha" --enable
 ```
 
 ### Track main instead
@@ -20,7 +20,7 @@ sha=$(git ls-remote --exit-code https://github.com/Bevisy/hermes-pstack.git refs
 For a checkout that follows the default branch, use this command in place of the pinned install.
 
 ```sh
-hermes plugins install Bevisy/hermes-pstack --enable
+hermes plugins install Bevisy/pstack-hermes --enable
 ```
 
 ### Check the installation
@@ -82,7 +82,7 @@ See the [playbooks](skills/poteto-mode/playbooks), [skill directory](skills) and
 
 ## Update or disable
 
-For an installation tracking `main`, run `hermes plugins update pstack`. A pinned installation stays on its selected commit. To switch to a later release, use its full SHA with `hermes plugins install Bevisy/hermes-pstack --force --ref <commit-sha> --enable`.
+For an installation tracking `main`, run `hermes plugins update pstack`. A pinned installation stays on its selected commit. To switch to a later release, use its full SHA with `hermes plugins install Bevisy/pstack-hermes --force --ref <commit-sha> --enable`.
 
 Run `hermes plugins disable pstack` to keep the files and turn the plugin off. Restore it with `hermes plugins enable pstack`. Start a fresh session after either change.
 
@@ -99,4 +99,4 @@ The smoke test uses a temporary Hermes home. It checks plugin command registrati
 
 ## Upstream and license
 
-This standalone port starts with the `pstack/` subtree of [cursor/plugins at 21a2ea88a](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack), version `0.15.51`, by Lauren Tan. The [initial import](https://github.com/Bevisy/hermes-pstack/commit/c95a4a5a93edc18e11785dc547e27a8678420e1b) has the same Git tree ID as that directory (`defc4895e1ba72b7192d051a9560ee9d0c6ad363`). [Compare the Hermes changes](https://github.com/Bevisy/hermes-pstack/compare/c95a4a5a93edc18e11785dc547e27a8678420e1b...main). The original [MIT license](LICENSE) is included.
+This standalone port starts with the `pstack/` subtree of [cursor/plugins at 21a2ea88a](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack), version `0.15.51`, by Lauren Tan. The [initial import](https://github.com/Bevisy/pstack-hermes/commit/c95a4a5a93edc18e11785dc547e27a8678420e1b) has the same Git tree ID as that directory (`defc4895e1ba72b7192d051a9560ee9d0c6ad363`). [Compare the Hermes changes](https://github.com/Bevisy/pstack-hermes/compare/c95a4a5a93edc18e11785dc547e27a8678420e1b...main). The original [MIT license](LICENSE) is included.
