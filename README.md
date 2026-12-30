@@ -4,22 +4,60 @@ Run [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/21a2ea88a5d73
 
 ## Install
 
-Use a Hermes build with Agent Plugins v1 and interactive plugin skill commands. Tested with Hermes Agent 1.1.2.
+Use Git and a Hermes build with Agent Plugins v1 support. Tested with Hermes Agent 1.1.2. The repository is `Bevisy/hermes-pstack`. Hermes registers the plugin as `pstack`.
+
+### Install v0.1.0
+
+Copy the pinned command from the [v0.1.0 release](https://github.com/Bevisy/hermes-pstack/releases/tag/v0.1.0), or resolve the release tag with Git in a POSIX shell. Hermes 1.1.2 requires a full commit SHA for `--ref`.
+
+```sh
+sha=$(git ls-remote --exit-code https://github.com/Bevisy/hermes-pstack.git refs/tags/v0.1.0 | cut -f1)
+[ "${#sha}" -eq 40 ] && hermes plugins install Bevisy/hermes-pstack --ref "$sha" --enable
+```
+
+### Track main instead
+
+For a checkout that follows the default branch, use this command in place of the pinned install.
 
 ```sh
 hermes plugins install Bevisy/hermes-pstack --enable
+```
+
+### Check the installation
+
+```sh
 hermes plugins show pstack
 hermes plugins doctor --ci pstack
 ```
 
-Start a fresh Hermes session. Restart a long-running gateway at a convenient time if it still has the previous plugin set. Try a read-only task first.
+For the pinned release, look for `pstack v0.1.0` and `Status: enabled`. Zero registered tools and hooks is expected for this skill bundle. Open a fresh session in your project. If an existing gateway still shows the old plugin list, restart it between tasks with `hermes gateway restart`.
+
+## First session
+
+Send each line as a separate message in Hermes. The first checks skill access and delegation support without changing settings. The second asks a read-only question about the current project.
 
 ```text
 /pstack:setup-pstack
 /pstack:poteto-mode Trace how this project loads configuration. Cite files and leave the tree unchanged.
 ```
 
-In clients without plugin slash commands, ask Hermes to load `pstack:poteto-mode` with `skill_view` and include the task in the same message. Setup checks the live tools and leaves settings alone.
+Use `/pstack:poteto-mode` when you want Hermes to select a playbook. To choose a specific skill, put its command and your request on the same line. In clients without plugin slash commands, ask `Load pstack:how with skill_view and explain how this project starts.`
+
+### Fix a failing test locally
+
+Replace the test command with the one your project uses. Ask for the same check before and after the change so the result is easy to verify.
+
+```text
+/pstack:poteto-mode Reproduce the failure with python3 -m unittest -q. Fix the cause and rerun the same command. Show the failing and passing output. Leave the changes uncommitted.
+```
+
+### Review in parallel
+
+```text
+/pstack:swarm Review the current diff with two read-only workers. One checks input validation, the other checks error handling. Report each finding with a file, line and reproducer. Do not edit files or post comments.
+```
+
+Check the report for a result from each worker. If your session lacks delegation, ask for a serial review. Two workers can use the same model.
 
 ## Choose a workflow
 
@@ -42,7 +80,11 @@ See the [playbooks](skills/poteto-mode/playbooks), [skill directory](skills) and
 - The user controls publishing, merges, deployments and destructive operations. A request for an explanation or review stays read-only. When using Ponytail, keep one owner for a PR workflow. This package leaves Ponytail's mode and active `shortcut:` comments intact.
 - The optional GitHub watcher uses `gh` and Bun and installs its locked dependencies on first use. The statechart helper needs a compatible Node.js or Bun runtime. Live verification paths may also require Lean or TLA+ tooling. Inspect the selected skill before running its helper.
 
-To disable the plugin, run `hermes plugins disable pstack` and start a fresh session.
+## Update or disable
+
+For an installation tracking `main`, run `hermes plugins update pstack`. A pinned installation stays on its selected commit. To switch to a later release, use its full SHA with `hermes plugins install Bevisy/hermes-pstack --force --ref <commit-sha> --enable`.
+
+Run `hermes plugins disable pstack` to keep the files and turn the plugin off. Restore it with `hermes plugins enable pstack`. Start a fresh session after either change.
 
 ## Verify a checkout
 

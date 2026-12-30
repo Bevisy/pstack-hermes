@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack",
-  "version": "0.15.51-hermes.1",
+  "version": "0.1.0",
   "description": "Engineering playbooks for Hermes Agent. Investigate bugs, plan changes, run independent reviews and verify results.",
   "author": {
     "name": "Lauren Tan"
